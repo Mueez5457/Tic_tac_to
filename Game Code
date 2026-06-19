@@ -1,0 +1,63 @@
+#include <iostream>
+using namespace std;
+int main()
+{
+    char a='0',b='1',c='2',
+         d='3',e='4',f='5',
+         g='6',h='7',i='8';
+
+    char player ='X';
+    int pos, moves = 0;
+
+    cout <<"TIC TAC TOE GAME\n";
+
+    while(moves<9)
+    {
+        cout << "\n";
+        cout << a << " | " << b << " | " << c<<endl;
+        cout << "--|---|--" << endl;
+        cout << d << " | " << e << " | " << f<<endl;
+        cout << "--|---|--" << endl;
+        cout << g << " | " << h << " | " << i<<endl;
+
+        cout << "\nPlayer " << player << ", enter position (0-8): ";
+        cin >> pos;
+
+        if      (pos == 0 && a=='0') a = player;
+        else if (pos == 1 && b=='1') b = player;
+        else if (pos == 2 && c=='2') c = player;
+        else if (pos == 3 && d=='3') d = player;
+        else if (pos == 4 && e=='4') e = player;
+        else if (pos == 5 && f=='5') f = player;
+        else if (pos == 6 && g=='6') g = player;
+        else if (pos == 7 && h=='7') h = player;
+        else if (pos == 8 && i=='8') i = player;
+        else
+        {
+            cout << "Wrong move! Try again.\n";
+            continue;
+        }
+
+        moves++;
+
+        if ((a==b && b==c) || (d==e && e==f) || (g==h && h==i) ||
+            (a==d && d==g) || (b==e && e==h) || (c==f && f==i) ||
+            (a==e && e==i) || (c==e && e==g))
+        {
+            cout << "\n";
+            cout << a << " | " << b << " | " << c << endl;
+            cout << "--|---|--" << endl;
+            cout << d << " | " << e << " | " << f << endl;
+            cout << "--|---|--" << endl;
+            cout << g << " | " << h << " | " << i << endl;
+            
+            cout << "\nPlayer " << player << " wins!\n";
+            return 0;
+        }
+
+        player = (player == 'X') ? 'O' : 'X';
+    }
+    cout << "\nGame Draw!\n";
+
+    return 0;
+}
